@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МАЛИ & ДЖЕДЖЕ - Социальные сети</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.0.0/index.css">
+    <style>
+        :root {
+            --bg-color: #0a0a0f;
+            --text-color: #ffffff;
+            --accent-pink: #ff007f;
+            --accent-purple: #7b2cbf;
+            --accent-blue: #00b4d8;
+            --accent-green: #06d6a0;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: floatBlob 20s infinite alternate ease-in-out;
+        }
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-pink);
+            top: -100px;
+            left: -100px;
+        }
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-purple);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-blue);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, white, transparent),
+                radial-gradient(2px 2px at 40px 70px, white, transparent),
+                radial-gradient(1px 1px at 90px 40px, white, transparent),
+                radial-gradient(1px 1px at 130px 80px, white, transparent);
+            background-size: 200px 200px;
+            opacity: 0.3;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+        .photo-wrapper {
+            position: relative;
+            margin-bottom: 60px;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .photo-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #ff007f, #7b2cbf, #00b4d8, #06d6a0, #ff007f);
+            animation: rotateRing 4s linear infinite;
+            padding: 4px;
+        }
+        .photo-ring::before {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background: var(--bg-color);
+        }
+        @keyframes rotateRing {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .photo {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 1;
+            border: 4px solid var(--bg-color);
+            box-shadow: 0 0 50px rgba(123, 44, 191, 0.5);
+        }
+        .socials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 700px;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 25px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideUp 0.6s forwards;
+        }
+        .social-link:nth-child(1) { animation-delay: 0.1s; }
+        .social-link:nth-child(2) { animation-delay: 0.2s; }
+        .social-link:nth-child(3) { animation-delay: 0.3s; }
+        .social-link:nth-child(4) { animation-delay: 0.4s; }
+        .social-link:nth-child(5) { animation-delay: 0.5s; }
+        .social-link:nth-child(6) { animation-delay: 0.6s; }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .social-link:hover::before {
+            transform: translateX(100%);
+        }
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        .tiktok:hover {
+            background: rgba(255, 0, 80, 0.15);
+            border-color: #ff0050;
+            box-shadow: 0 10px 40px rgba(255, 0, 80, 0.3);
+        }
+        .likee:hover {
+            background: rgba(255, 69, 0, 0.15);
+            border-color: #ff4500;
+            box-shadow: 0 10px 40px rgba(255, 69, 0, 0.3);
+        }
+        .youtube:hover {
+            background: rgba(255, 0, 0, 0.15);
+            border-color: #ff0000;
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.3);
+        }
+        .vk:hover {
+            background: rgba(0, 119, 255, 0.15);
+            border-color: #0077ff;
+            box-shadow: 0 10px 40px rgba(0, 119, 255, 0.3);
+        }
+        .telegram:hover {
+            background: rgba(0, 136, 204, 0.15);
+            border-color: #0088cc;
+            box-shadow: 0 10px 40px rgba(0, 136, 204, 0.3);
+        }
+        .max:hover {
+            background: rgba(255, 165, 0, 0.15);
+            border-color: #ffa500;
+            box-shadow: 0 10px 40px rgba(255, 165, 0, 0.3);
+        }
+        .social-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover .social-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .social-icon svg {
+            width: 24px;
+            height: 24px;
+            transition: all 0.3s ease;
+        }
+        .tiktok .social-icon svg { fill: #ff0050; }
+        .likee .social-icon svg { fill: #ff4500; }
+        .youtube .social-icon svg { fill: #ff0000; }
+        .vk .social-icon svg { fill: #0077ff; }
+        .telegram .social-icon svg { fill: #0088cc; }
+        .max .social-icon svg { fill: #ffa500; }
+        .social-link:hover .social-icon svg {
+            fill: white;
+        }
+        .social-name {
+            flex-grow: 1;
+        }
+        .social-arrow {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+        .social-link:hover .social-arrow {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        @media (max-width: 600px) {
+            .title { font-size: 2rem; }
+            .photo-wrapper { width: 220px; height: 220px; }
+            .photo { width: 200px; height: 200px; }
+            .socials { grid-template-columns: 1fr; }
+            .social-link { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="stars"></div>
+    <div class="container">
+        <h1 class="title">✨ МАЛИ & ДЖЕДЖЕ ✨</h1>
+        <div class="photo-wrapper">
+            <div class="photo-ring"></div>
+            <img src="https://i.postimg.cc/bD7bPnfk/your-image.jpg" alt="Мали & Джедже" class="photo" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22><rect width=%22260%22 height=%22260%22 fill=%22%23222%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2216%22>Фото</text></svg>'">
+        </div>
+        <div class="socials">
+            <a href="https://www.tiktok.com/@avijanetareal?_r=1" target="_blank" class="social-link tiktok">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.5a8.16 8.16 0 0 0 4.77 1.52V6.69a4.85 4.85 0 0 1-1.84-.36z"/>
+                    </svg>
+                </span>
+                <span class="social-name">TikTok</span>
+                <span class="social-arrow">→</span>
+            </a>        
+            <a href="https://l.likee.video/p/EhoanP" target="_blank" class="social-link likee">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+                    </svg>
+                </span>
+                <span class="social-name">Likee</span>
+                <span class="social-arrow">→</span>
+            </a>   
+            <a href="https://youtube.com/@avijaneta?si=QRVF1WPmpu2axam4" target="_blank" class="social-link youtube">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </span>
+                <span class="social-name">YouTube</span>
+                <span class="social-arrow">→</span>
+            </a>        
+            <a href="https://vk.ru/avijanetadance" target="_blank" class="social-link vk">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14C20.67 22 22 20.67 22 15.07V8.93C22 3.33 20.67 2 15.07 2zm3.07 14.09h-1.46c-.55 0-.72-.44-1.71-1.43-.86-.83-1.23-.94-1.44-.94-.3 0-.39.08-.39.49v1.31c0 .36-.11.57-1.06.57-1.56 0-3.29-.94-4.5-2.7C5.65 11.13 5.13 8.93 5.13 8.47c0-.22.08-.43.49-.43h1.46c.37 0 .51.17.65.57.71 2.07 1.91 3.88 2.4 3.88.18 0 .27-.08.27-.55V9.73c-.06-.98-.57-1.06-.57-1.41 0-.17.14-.34.36-.34h2.29c.31 0 .42.17.42.54v2.93c0 .31.14.42.22.42.18 0 .33-.11.66-.44 1.02-1.15 1.75-2.92 1.75-2.92.1-.22.26-.42.63-.42h1.46c.44 0 .54.23.44.54-.18.83-1.92 3.31-1.92 3.31-.15.24-.21.36 0 .63.15.21.64.63.97 1.01.6.69 1.06 1.27 1.18 1.67.13.4-.08.61-.5.61z"/>
+                    </svg>
+                </span>
+                <span class="social-name">ВКонтакте</span>
+                <span class="social-arrow">→</span>
+            </a>           
+            <a href="https://t.me/avijaneta" target="_blank" class="social-link telegram">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </span>
+                <span class="social-name">Telegram</span>
+                <span class="social-arrow">→</span>
+            </a>           
+            <a href="https://max.ru/avijaneta" target="_blank" class="social-link max">
+                <span class="social-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 2.18l7 3.82v8c0 4.52-3.13 8.69-7 9.93-3.87-1.24-7-5.41-7-9.93V8l7-3.82zM11 7v6l4.28 2.54.72-1.21-3.5-2.08V7H11z"/>
+                    </svg>
+                </span>
+                <span class="social-name">MAX</span>
+                <span class="social-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
